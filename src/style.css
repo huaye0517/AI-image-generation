@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* 启用基于 class 的暗色模式：当祖先元素含 .dark 时触发 dark: 变体 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 浅色主题设计令牌（默认） */
+:root {
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f1f4;
+  --color-border: #e3e5ea;
+  --color-fg: #1c1f26;
+  --color-muted: #6b7280;
+  --color-primary: #6d5efc;
+  --color-primary-hover: #5b4be0;
+  --color-primary-fg: #ffffff;
+  --color-accent: #00c2a8;
+  --shadow-card: 0 1px 3px rgba(17, 24, 39, 0.08), 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+
+/* 暗色主题设计令牌 */
+.dark {
+  --color-bg: #0f1117;
+  --color-surface: #171a23;
+  --color-surface-2: #1f2330;
+  --color-border: #2a2f3d;
+  --color-fg: #e6e8ee;
+  --color-muted: #9aa1b1;
+  --color-primary: #7c6dff;
+  --color-primary-hover: #8f82ff;
+  --color-primary-fg: #ffffff;
+  --color-accent: #1fd1b6;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* 自定义滚动条，浅暗主题自适应 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
